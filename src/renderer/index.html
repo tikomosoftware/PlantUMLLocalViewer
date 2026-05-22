@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PlantUML Local Viewer</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="app-toolbar">
+      <div class="actions">
+        <button id="toggleHistoryButton" type="button" aria-pressed="true">履歴</button>
+        <button id="toggleZoomModeButton" type="button">幅に合わせる</button>
+        <button id="openButton" type="button">開く</button>
+        <button id="reloadButton" type="button" disabled>再読込</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="history-pane" aria-label="Opened files">
+        <div class="pane-title">
+          <h2>開いたファイル</h2>
+        </div>
+        <ol id="historyList" class="history-list"></ol>
+        <p id="emptyHistory" class="empty-history">まだファイルがありません</p>
+      </section>
+
+      <div id="splitter" class="splitter" role="separator" aria-orientation="vertical" aria-label="ペイン幅を調整"></div>
+
+      <section class="preview-pane" aria-label="Diagram preview">
+        <div id="dropZone" class="drop-zone">
+          <p>.pu / .puml ファイルをここにドロップ</p>
+        </div>
+        <div id="preview" class="preview">
+          <div id="previewContent" class="preview-content"></div>
+        </div>
+      </section>
+    </main>
+
+    <div id="status" class="status" role="status"></div>
+
+    <script src="./renderer.js"></script>
+  </body>
+</html>

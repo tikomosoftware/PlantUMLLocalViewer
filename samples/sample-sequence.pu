@@ -1,0 +1,10 @@
+@startuml
+actor User
+participant App
+participant PlantUML
+
+User -> App: .puファイルを開く
+App -> PlantUML: SVG生成
+PlantUML --> App: SVG
+App --> User: シーケンス図を表示
+@enduml

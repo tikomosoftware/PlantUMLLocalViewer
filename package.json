@@ -1,0 +1,50 @@
+{
+  "name": "plantuml-local-viewer",
+  "version": "1.0.0",
+  "description": "Local desktop viewer for PlantUML .pu sequence diagrams.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-builder --dir",
+    "predist": "node scripts/clean-dist.js",
+    "dist": "electron-builder --win portable"
+  },
+  "build": {
+    "appId": "local.plantuml.viewer",
+    "productName": "PlantUML Local Viewer",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "assets/**/*",
+      "src/**/*",
+      "package.json",
+      "README.md",
+      "DISTRIBUTION_README.md",
+      "SPEC.md"
+    ],
+    "extraResources": [
+      {
+        "from": "tools/plantuml.jar",
+        "to": "tools/plantuml.jar"
+      },
+      {
+        "from": "tools/jre",
+        "to": "tools/jre"
+      }
+    ],
+    "win": {
+      "icon": "assets/app-icon.ico",
+      "target": [
+        "portable"
+      ]
+    },
+    "portable": {
+      "artifactName": "${productName}-${version}-portable.exe"
+    }
+  },
+  "devDependencies": {
+    "electron": "^31.7.7",
+    "electron-builder": "^26.8.1"
+  }
+}
